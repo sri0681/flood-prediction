@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloodGuard | Flood Risk Prediction</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="logo">
+            🌊 FloodGuard
+        </div>
+
+        <div class="tagline">
+            AI-Powered Flood Risk Prediction
+        </div>
+
+    </header>
+
+
+    <!-- Main -->
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div>
+
+                <h1>
+                    Flood Risk
+                    <span>Prediction System</span>
+                </h1>
+
+                <p>
+                    Enter environmental and geographical information
+                    to estimate the likelihood of a flood event.
+                </p>
+
+            </div>
+
+            <div class="hero-icon">
+                🌧️
+            </div>
+
+        </section>
+
+
+        <!-- Prediction Form -->
+
+        <section class="card">
+
+            <div class="section-title">
+
+                <h2>📍 Environmental Information</h2>
+
+                <p>
+                    Enter the current conditions for the region.
+                </p>
+
+            </div>
+
+
+            <form action="/predict" method="POST">
+
+
+                <!-- Location -->
+
+                <div class="sub-title">
+                    Location
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+
+                        <label for="latitude">
+                            Latitude
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="latitude"
+                            name="latitude"
+                            placeholder="e.g. 16.5062"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="longitude">
+                            Longitude
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="longitude"
+                            name="longitude"
+                            placeholder="e.g. 80.6480"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Weather -->
+
+                <div class="sub-title">
+                    🌧️ Weather Conditions
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+
+                        <label for="rainfall">
+                            Rainfall
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="rainfall"
+                            name="rainfall"
+                            placeholder="Rainfall amount"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="time">
+                            Time
+                        </label>
+
+                        <input
+                            type="number"
+                            id="time"
+                            name="time"
+                            placeholder="e.g. 2024"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- Terrain -->
+
+                <div class="sub-title">
+                    ⛰️ Terrain Information
+                </div>
+
+                <div class="form-grid three">
+
+                    <div class="input-group">
+
+                        <label for="elevation">
+                            Elevation
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="elevation"
+                            name="elevation"
+                            placeholder="Elevation"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="slope">
+                            Slope
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="slope"
+                            name="slope"
+                            placeholder="Slope"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="distance">
+                            Distance
+                        </label>
+
+                        <input
+                            type="number"
+                            step="any"
+                            id="distance"
+                            name="distance"
+                            placeholder="Distance"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="predict-btn">
+
+                    🔍 Predict Flood Risk
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Prediction Result -->
+
+        {% if prediction %}
+
+        <section class="result-card">
+
+            <div class="result-header">
+
+                <h2>Prediction Result</h2>
+
+                <span class="status-dot"></span>
+
+            </div>
+
+
+            <div class="result-content">
+
+                <div class="risk-result">
+
+                    <p class="result-label">
+                        Estimated Risk
+                    </p>
+
+                    <h1>
+                        {{ prediction }}
+                    </h1>
+
+                </div>
+
+
+                <div class="probability">
+
+                    <p class="result-label">
+                        Flood Probability
+                    </p>
+
+                    <div class="percentage">
+                        {{ probability }}%
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="risk-bar">
+
+                <div
+                    class="risk-progress"
+                    style="width: {{ probability }}%;"
+                ></div>
+
+            </div>
+
+
+            <p class="result-note">
+
+                This prediction is generated using the trained
+                Random Forest machine learning model.
+
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- Model Performance -->
+
+        <section class="card performance">
+
+            <div class="section-title">
+
+                <h2>🤖 Model Performance</h2>
+
+                <p>
+                    Comparison of classification algorithms used
+                    during model evaluation.
+                </p>
+
+            </div>
+
+
+            <div class="model-grid">
+
+
+                <div class="model">
+
+                    <h3>Decision Tree</h3>
+
+                    <strong>76.84%</strong>
+
+                    <span>Accuracy</span>
+
+                </div>
+
+
+                <div class="model best">
+
+                    <div class="best-label">
+                        BEST MODEL
+                    </div>
+
+                    <h3>Random Forest</h3>
+
+                    <strong>82.93%</strong>
+
+                    <span>Accuracy</span>
+
+                </div>
+
+
+                <div class="model">
+
+                    <h3>KNN</h3>
+
+                    <strong>76.28%</strong>
+
+                    <span>Accuracy</span>
+
+                </div>
+
+
+                <div class="model">
+
+                    <h3>XGBoost</h3>
+
+                    <strong>80.05%</strong>
+
+                    <span>Accuracy</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+
+        <section class="about">
+
+            <h2>About FloodGuard</h2>
+
+            <p>
+
+                FloodGuard is a machine-learning based flood prediction
+                system that analyses geographical and environmental
+                features to estimate flood occurrence.
+
+            </p>
+
+            <div class="features">
+
+                <span>🌧️ Rainfall Analysis</span>
+
+                <span>🌍 Location Analysis</span>
+
+                <span>⛰️ Terrain Analysis</span>
+
+                <span>🤖 Machine Learning</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            FloodGuard © 2026 | AI-Based Flood Risk Prediction
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
